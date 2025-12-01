@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安田健人 - ポートフォリオ | 応用情報工学科</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. リセットと基本設定 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: #333;
+            background-color: #f4f7f9;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+            transition: color 0.3s;
+        }
+        a:hover {
+            color: #0056b3;
+        }
+        /* 2. ヘッダー/ナビゲーション */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #333;
+        }
+        .nav-links li {
+            display: inline;
+            margin-left: 30px;
+        }
+        .nav-links a {
+            color: #555;
+            font-weight: 400;
+            padding: 5px 0;
+            position: relative;
+        }
+        .nav-links a:after { 
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: #007bff;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        /* 3. メインコンテンツのレイアウト */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* 4. セクション共通スタイル */
+        section {
+            background-color: #ffffff;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            font-size: 2em;
+            color: #007bff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        /* 5. HEROセクション */
+        #hero {
+            text-align: center;
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+            border-radius: 8px;
+        }
+        #hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        #hero p {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .major-info {
+            font-size: 1em;
+            font-weight: 700;
+            color: #2ecc71; /* アクセントカラー */
+        }
+
+        /* 6. 自己紹介セクション (ガクチカ含む) */
+        #about h3 {
+            color: #2c3e50;
+            margin-top: 25px;
+            border-left: 4px solid #007bff;
+            padding-left: 10px;
+        }
+        .gacuchika-point {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 15px;
+        }
+        .gacuchika-point span {
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: #007bff;
+        }
+        .gacuchika-text {
+            flex: 1;
+        }
+        .key-skill {
+            font-weight: 700;
+            color: #e74c3c;
+        }
+        .achievement {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 5px solid #2ecc71;
+        }
+        .coaching-role {
+            padding: 15px;
+            background-color: #fff9e6; /* 薄い黄色で強調 */
+            border-left: 5px solid #f39c12; /* オレンジで指導力を表現 */
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+
+        /* 7. スキルセクション */
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .skills-list li {
+            background-color: #e0f7fa;
+            color: #007bff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+        .skills-list li.tech {
+            background-color: #f1f8e9;
+            color: #388e3c;
+        }
+        
+        /* 8. ポートフォリオ/実績セクション (ダミー) */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 9. フッター */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #e0e0e0;
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        /* 10. レスポンシブ対応 */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            #hero h1 {
+                font-size: 2.5em;
+            }
+            .gacuchika-point {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .gacuchika-point span {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Kento Yasuda | Applied Information Science</div>
+            <ul class="nav-links">
+                <li><a href="#about">自己紹介</a></li>
+                <li><a href="#skills">スキル</a></li>
+                <li><a href="#portfolio">プロジェクト</a></li>
+                <li><a href="#contact">連絡先</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <section id="hero">
+            <h1>安田 健人 のポートフォリオ</h1>
+            <p class="major-info">日本大学 理工学部 応用情報工学科 在籍</p>
+            <p>**技術力**と**指導力**を融合し、組織の成長と問題解決にコミットする。</p>
+        </section>
+
+        <section id="about">
+            <h2>自己紹介と活動経験</h2>
+            <p>大学では、情報工学の専門知識（データサイエンス、アルゴリズム）を習得しつつ、高校時代の部活動で培った**人間的リーダーシップ**と**組織運営能力**を継続的に発展させています。</p>
+
+            <h3>🎾 経験1: 高校ソフトテニス部 部長 (約50名)</h3>
+            <p>大規模組織における**「納得感と競争意識の両立」**という課題に取り組み、以下の行動と成果を実現しました。</p>
+
+            <div class="gacuchika-point">
+                <span>1.</span>
+                <div class="gacuchika-text">
+                    <h4>調整力（納得感の醸成）</h4>
+                    <p>不満を持つ部員とは1対1の対話を重ね、ペア編成に最大限配慮。**個人の感情と全体の調和**を図りました。</p>
+                </div>
+            </div>
+
+            <div class="gacuchika-point">
+                <span>2.</span>
+                <div class="gacuchika-text">
+                    <h4>統率力（公正な競争設計）</h4>
+                    <p>大会ごとの団体メンバー入れ替え戦を設け、実力に応じた**公平かつ透明性の高いシステム**を設計・運用しました。</p>
+                </div>
+            </div>
+
+            <div class="achievement">
+                <strong>💡 部長としての成果：</strong>
+                在任中の団体戦で<span class="key-skill">一度も県大会進出を逃すことはありませんでした。</span>
+            </div>
+
+            <div class="coaching-role">
+                <h3>📢 経験2: 現在の活動 - 同部コーチ</h3>
+                <p>現在も卒業校のソフトテニス部でコーチを務めています。これは、過去の経験を継承し、**指導者として仕組みを「教える」フェーズ**に移行したことを示します。</p>
+                <ul>
+                    <li>**継続的なコミットメント:** 外部の視点から組織改善と後進育成に貢献。</li>
+                    <li>**指導力・育成力:** 課題解決のための思考プロセス（データ分析的な視点を含む）を後輩に教え、自立的なチームを育成する能力。</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="skills">
+            <h2>スキルと関心分野</h2>
+            
+            <h3>専門分野・技術スキル</h3>
+            <ul class="skills-list">
+                <li class="tech">Python (データ処理・分析、機械学習基礎)</li>
+                <li class="tech">C言語 (アルゴリズム設計)</li>
+                <li class="tech">HTML/CSS (Web開発基礎)</li>
+                <li class="tech">SQL/データベース</li>
+                <li class="tech">**データサイエンス** (統計解析、課題解決への応用)</li>
+            </ul>
+            
+            <h3>ビジネス・ヒューマンスキル</h3>
+            <ul class="skills-list">
+                <li>**チームマネジメント (実践経験)**</li>
+                <li>**指導力・育成力**</li>
+                <li>利害関係の調整</li>
+                <li>問題解決思考</li>
+                <li>論理的思考</li>
+            </ul>
+        </section>
+
+        <section id="portfolio">
+            <h2>プロジェクト・実績</h2>
+            <div class="portfolio-grid">
+                <div class="card">
+                    <h4>📊 チームデータ分析システム構築（応用情報工学科）</h4>
+                    <p>部活の試合データをPythonで分析し、チームの戦術意思決定を支援するデータ分析基盤を試作。</p>
+                </div>
+                <div class="card">
+                    <h4>💡 公平な評価システムに関する研究</h4>
+                    <p>部活動での経験に基づき、「透明性の高い評価制度」が組織のエンゲージメントに与える影響を考察したレポート。</p>
+                </div>
+                <div class="card">
+                    <h4>💻 Webサイト/アプリケーション開発</h4>
+                    <p>HTML/CSSの知識を用いた個人Webサイトの設計・実装経験。ユーザビリティを考慮したUI/UXの基礎を習得。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>連絡先</h2>
+            <p>技術と組織運営の両面で貴社に貢献できると確信しております。お気軽にご連絡ください。</p>
+            <p>メールアドレス: <a href="mailto:kento.yasuda.sample@example.com">kento.yasuda.sample@example.com</a></p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Kento Yasuda Portfolio. 日本大学 理工学部 応用情報工学科.</p>
+    </footer>
+
+</body>
+</html>
