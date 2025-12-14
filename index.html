@@ -4,340 +4,404 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>安田健人 - ポートフォリオ | 応用情報工学科</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        /* 1. リセットと基本設定 */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* --- CSS変数 (テーマカラー) --- */
+        :root {
+            --primary-blue: #007bff;       /* メインの青 */
+            --accent-green: #2ecc71;       /* 学科・成果の緑 */
+            --accent-orange: #f39c12;      /* コーチングのオレンジ */
+            --text-dark: #2c3e50;
+            --text-light: #555;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --shadow-card: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.12);
         }
+
+        /* --- 基本設定 --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Noto Sans JP', sans-serif;
-            color: #333;
-            background-color: #f4f7f9;
-            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.8;
+            overflow-x: hidden;
         }
-        a {
-            text-decoration: none;
-            color: #007bff;
-            transition: color 0.3s;
-        }
-        a:hover {
-            color: #0056b3;
-        }
-        /* 2. ヘッダー/ナビゲーション */
+        a { text-decoration: none; color: var(--primary-blue); transition: all 0.3s ease; }
+        
+        /* --- ヘッダー --- */
         header {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e0e0e0;
-            padding: 15px 0;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
         }
-        nav {
+        .nav-container {
             max-width: 1200px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 20px;
+            padding: 15px 20px;
         }
-        .logo {
-            font-size: 1.5em;
-            font-weight: 700;
-            color: #333;
+        .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary-blue); }
+        .nav-links { list-style: none; display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; color: var(--text-dark); position: relative; }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--primary-blue); transition: width 0.3s;
         }
-        .nav-links li {
-            display: inline;
-            margin-left: 30px;
-        }
-        .nav-links a {
-            color: #555;
-            font-weight: 400;
-            padding: 5px 0;
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- 共通レイアウト --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 100px 0; }
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 60px;
             position: relative;
         }
-        .nav-links a:after { 
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -5px;
-            width: 0;
-            height: 2px;
-            background-color: #007bff;
-            transition: width 0.3s;
-        }
-        .nav-links a:hover:after {
-            width: 100%;
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 4px;
+            background: var(--primary-blue); margin: 15px auto 0; border-radius: 2px;
         }
 
-        /* 3. メインコンテンツのレイアウト */
-        .container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        /* 4. セクション共通スタイル */
-        section {
-            background-color: #ffffff;
-            padding: 40px;
-            margin-bottom: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        }
-        h2 {
-            font-size: 2em;
-            color: #007bff;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e0e0e0;
-        }
-
-        /* 5. HEROセクション */
+        /* --- Heroセクション --- */
         #hero {
-            text-align: center;
-            padding: 80px 40px;
-            background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
-            border-radius: 8px;
+            padding-top: 180px;
+            padding-bottom: 120px;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f0fcfd 100%);
+            position: relative;
         }
-        #hero h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
-            color: #2c3e50;
-        }
-        #hero p {
-            font-size: 1.2em;
-            color: #555;
-            margin-bottom: 30px;
-        }
-        .major-info {
-            font-size: 1em;
-            font-weight: 700;
-            color: #2ecc71; /* アクセントカラー */
-        }
-
-        /* 6. 自己紹介セクション (ガクチカ含む) */
-        #about h3 {
-            color: #2c3e50;
-            margin-top: 25px;
-            border-left: 4px solid #007bff;
-            padding-left: 10px;
-        }
-        .gacuchika-point {
+        .hero-wrapper {
             display: flex;
-            align-items: flex-start;
-            margin-top: 15px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
         }
-        .gacuchika-point span {
-            font-size: 1.5em;
-            margin-right: 15px;
-            color: #007bff;
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
         }
-        .gacuchika-text {
-            flex: 1;
-        }
-        .key-skill {
-            font-weight: 700;
-            color: #e74c3c;
-        }
-        .achievement {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #f9f9f9;
-            border-radius: 5px;
-            border-left: 5px solid #2ecc71;
-        }
-        .coaching-role {
-            padding: 15px;
-            background-color: #fff9e6; /* 薄い黄色で強調 */
-            border-left: 5px solid #f39c12; /* オレンジで指導力を表現 */
-            margin-top: 25px;
-            border-radius: 5px;
-        }
-
-        /* 7. スキルセクション */
-        .skills-list {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .skills-list li {
-            background-color: #e0f7fa;
-            color: #007bff;
-            padding: 8px 15px;
+        .hero-text h1 span { color: var(--primary-blue); }
+        .major-label {
+            display: inline-block;
+            background: rgba(46, 204, 113, 0.15);
+            color: var(--accent-green);
+            padding: 5px 15px;
             border-radius: 20px;
-            font-size: 0.9em;
             font-weight: 700;
+            margin-bottom: 20px;
         }
-        .skills-list li.tech {
-            background-color: #f1f8e9;
-            color: #388e3c;
-        }
+        .hero-desc { font-size: 1.2rem; color: var(--text-light); margin-bottom: 30px; }
         
-        /* 8. ポートフォリオ/実績セクション (ダミー) */
+        /* Hero画像 (image_1.jpg) */
+        .hero-img-box {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            flex-shrink: 0;
+        }
+        .hero-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* 有機的な形状 */
+            box-shadow: var(--shadow-card);
+            border: 5px solid #fff;
+            animation: morph 8s ease-in-out infinite;
+        }
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        /* --- About セクション (ジグザグレイアウト) --- */
+        .about-row {
+            display: flex;
+            align-items: flex-start; /* 上揃えに変更 */
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        .about-row.reverse { flex-direction: row-reverse; } /* 2段目を逆配置 */
+        
+        .about-content { flex: 1; }
+        .about-image-wrapper {
+            flex: 0 0 45%;
+            position: relative;
+        }
+        .about-img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s;
+        }
+        .about-img:hover { transform: scale(1.02); }
+
+        /* 部長時代のスタイル */
+        .captain-badge {
+            display: inline-block;
+            background: var(--primary-blue); color: #fff;
+            padding: 5px 12px; border-radius: 4px; font-size: 0.9rem; margin-bottom: 10px;
+        }
+        .point-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-blue);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .result-box {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        /* コーチ時代のスタイル */
+        .coach-badge {
+            background: var(--accent-orange); color: #fff;
+        }
+        .coach-content-box {
+            background: #fffaf0;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(243, 156, 18, 0.2);
+        }
+        .coach-list { list-style: none; margin-top: 15px; }
+        .coach-list li {
+            position: relative; padding-left: 25px; margin-bottom: 10px;
+        }
+        .coach-list li::before {
+            content: '✔'; position: absolute; left: 0; color: var(--accent-orange);
+        }
+
+        /* --- スキルセクション --- */
+        #skills { background: #fff; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        .skill-group h3 { margin-bottom: 20px; color: var(--primary-blue); text-align: center; }
+        .skill-tags {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+        }
+        .tag {
+            padding: 8px 16px;
+            background: var(--bg-light);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid #eee;
+        }
+        .tag.tech { color: var(--accent-green); border-color: rgba(46, 204, 113, 0.2); }
+        .tag.biz { color: var(--primary-blue); border-color: rgba(0, 123, 255, 0.2); }
+
+        /* --- Portfolio セクション --- */
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
+            gap: 30px;
         }
-        .card {
-            background-color: #f9f9f9;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
+        .project-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            transition: 0.3s;
+            border-top: 5px solid transparent;
         }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-top-color: var(--primary-blue);
         }
+        .project-card h4 { font-size: 1.25rem; margin-bottom: 15px; }
 
-        /* 9. フッター */
-        footer {
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-            border-top: 1px solid #e0e0e0;
-            color: #777;
-            font-size: 0.9em;
+        /* --- Contact & Footer --- */
+        #contact { background: linear-gradient(135deg, #2c3e50, #4ca1af); color: #fff; text-align: center; }
+        #contact .section-title { color: #fff; }
+        #contact .section-title::after { background: #fff; }
+        .contact-btn {
+            display: inline-block;
+            background: #fff; color: var(--primary-blue);
+            padding: 15px 40px; border-radius: 30px;
+            font-weight: 700; margin-top: 20px;
+            transition: 0.3s;
         }
+        .contact-btn:hover { background: var(--bg-light); transform: scale(1.05); }
+        
+        footer { background: #1a252f; color: #7f8c8d; text-align: center; padding: 30px 0; }
 
-        /* 10. レスポンシブ対応 */
+        /* --- レスポンシブ --- */
         @media (max-width: 768px) {
-            nav {
-                flex-direction: column;
-            }
-            .nav-links {
-                margin-top: 15px;
-            }
-            .nav-links li {
-                margin: 0 10px;
-            }
-            #hero h1 {
-                font-size: 2.5em;
-            }
-            .gacuchika-point {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .gacuchika-point span {
-                margin-bottom: 5px;
-            }
+            .hero-wrapper, .about-row, .about-row.reverse { flex-direction: column; text-align: center; }
+            .hero-img-box { width: 280px; height: 280px; margin-top: 30px; }
+            .about-image-wrapper { width: 100%; margin-bottom: 30px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* 簡易的に非表示 (本来はハンバーガーメニュー推奨) */
         }
     </style>
 </head>
 <body>
 
     <header>
-        <nav>
-            <div class="logo">Kento Yasuda | Applied Information Science</div>
+        <div class="nav-container">
+            <div class="logo">Kento Yasuda</div>
             <ul class="nav-links">
-                <li><a href="#about">自己紹介</a></li>
-                <li><a href="#skills">スキル</a></li>
-                <li><a href="#portfolio">プロジェクト</a></li>
-                <li><a href="#contact">連絡先</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#portfolio">Works</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
-        </nav>
+        </div>
     </header>
 
-    <div class="container">
-        
-        <section id="hero">
-            <h1>安田 健人 のポートフォリオ</h1>
-            <p class="major-info">日本大学 理工学部 応用情報工学科 在籍</p>
-            <p>**技術力**と**指導力**を融合し、組織の成長と問題解決にコミットする。</p>
-        </section>
+    <section id="hero">
+        <div class="container hero-wrapper">
+            <div class="hero-text">
+                <span class="major-label">日本大学 理工学部 応用情報工学科</span>
+                <h1>Hello, I'm<br><span>Kento Yasuda</span></h1>
+                <p class="hero-desc">
+                    技術力 × 組織統率力。<br>
+                    データサイエンスと人間的リーダーシップで、<br>
+                    チームのポテンシャルを最大化するエンジニア。
+                </p>
+                <a href="#contact" class="contact-btn" style="background:var(--primary-blue); color:#fff;">お問い合わせ</a>
+            </div>
+            <div class="hero-img-box">
+                <img src="image_1.jpg" alt="プロフィール写真" class="hero-img">
+            </div>
+        </div>
+    </section>
 
-        <section id="about">
-            <h2>自己紹介と活動経験</h2>
-            <p>大学では、情報工学の専門知識（データサイエンス、アルゴリズム）を習得しつつ、高校時代の部活動で培った**人間的リーダーシップ**と**組織運営能力**を継続的に発展させています。</p>
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
 
-            <h3>🎾 経験1: 高校ソフトテニス部 部長 (約50名)</h3>
-            <p>大規模組織における**「納得感と競争意識の両立」**という課題に取り組み、以下の行動と成果を実現しました。</p>
+            <div class="about-row">
+                <div class="about-content">
+                    <span class="captain-badge">高校ソフトテニス部 部長 (約50名)</span>
+                    <h3>納得感と競争意識の両立</h3>
+                    <p style="margin-bottom: 20px;">
+                        ペア競技特有の「部員間のモチベーション格差」という課題に対し、
+                        感情面とシステム面の両軸からアプローチしました。
+                    </p>
+                    
+                    <div class="point-box">
+                        <h4>🤝 調整力：納得感の醸成</h4>
+                        <p>不満を持つ部員とは1対1の対話を徹底。顧問とも連携し、全員が納得できるペア編成を実現しました。</p>
+                    </div>
+                    <div class="point-box">
+                        <h4>⚖️ 統率力：公正な競争環境</h4>
+                        <p>大会ごとの「団体メンバー入れ替え戦」を制度化。実力主義の導入により、チーム全体の士気を向上させました。</p>
+                    </div>
 
-            <div class="gacuchika-point">
-                <span>1.</span>
-                <div class="gacuchika-text">
-                    <h4>調整力（納得感の醸成）</h4>
-                    <p>不満を持つ部員とは1対1の対話を重ね、ペア編成に最大限配慮。**個人の感情と全体の調和**を図りました。</p>
+                    <div class="result-box">
+                        🏆 成果：在任中の団体戦で、一度も県大会進出を逃さず。
+                    </div>
+                </div>
+                <div class="about-image-wrapper">
+                    <img src="image_2.jpg" alt="ソフトテニス部での活動" class="about-img">
                 </div>
             </div>
 
-            <div class="gacuchika-point">
-                <span>2.</span>
-                <div class="gacuchika-text">
-                    <h4>統率力（公正な競争設計）</h4>
-                    <p>大会ごとの団体メンバー入れ替え戦を設け、実力に応じた**公平かつ透明性の高いシステム**を設計・運用しました。</p>
+            <div class="about-row reverse">
+                <div class="about-content">
+                    <span class="captain-badge coach-badge">現在：同部 コーチ</span>
+                    <h3>組織を「育てる」フェーズへ</h3>
+                    <p style="margin-bottom: 20px;">
+                        部長としての経験を活かし、現在は指導者として組織運営をサポートしています。
+                        データに基づいた戦術指導や、自立したチーム作りの支援を行っています。
+                    </p>
+                    
+                    <div class="coach-content-box">
+                        <h4>📢 指導者としてのコミットメント</h4>
+                        <ul class="coach-list">
+                            <li><strong>後進育成:</strong> 課題解決の思考プロセスを言語化して伝達</li>
+                            <li><strong>客観的視点:</strong> 外部コーチとして組織のボトルネックを特定・改善</li>
+                            <li><strong>データ活用:</strong> 大学で学ぶ分析スキルを戦術指導に応用</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-image-wrapper">
+                    <img src="image_3.jpg" alt="コーチング風景" class="about-img">
                 </div>
             </div>
 
-            <div class="achievement">
-                <strong>💡 部長としての成果：</strong>
-                在任中の団体戦で<span class="key-skill">一度も県大会進出を逃すことはありませんでした。</span>
-            </div>
+        </div>
+    </section>
 
-            <div class="coaching-role">
-                <h3>📢 経験2: 現在の活動 - 同部コーチ</h3>
-                <p>現在も卒業校のソフトテニス部でコーチを務めています。これは、過去の経験を継承し、**指導者として仕組みを「教える」フェーズ**に移行したことを示します。</p>
-                <ul>
-                    <li>**継続的なコミットメント:** 外部の視点から組織改善と後進育成に貢献。</li>
-                    <li>**指導力・育成力:** 課題解決のための思考プロセス（データ分析的な視点を含む）を後輩に教え、自立的なチームを育成する能力。</li>
-                </ul>
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h3>💻 Tech Skills</h3>
+                    <div class="skill-tags">
+                        <span class="tag tech">Python (データ分析)</span>
+                        <span class="tag tech">C言語 (アルゴリズム)</span>
+                        <span class="tag tech">HTML/CSS</span>
+                        <span class="tag tech">SQL / DB</span>
+                        <span class="tag tech">統計解析</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>🤝 Soft Skills</h3>
+                    <div class="skill-tags">
+                        <span class="tag biz">チームマネジメント</span>
+                        <span class="tag biz">コーチング / 育成</span>
+                        <span class="tag biz">ネゴシエーション</span>
+                        <span class="tag biz">論理的思考力</span>
+                        <span class="tag biz">リーダーシップ</span>
+                    </div>
+                </div>
             </div>
-        </section>
-        
-        <section id="skills">
-            <h2>スキルと関心分野</h2>
-            
-            <h3>専門分野・技術スキル</h3>
-            <ul class="skills-list">
-                <li class="tech">Python (データ処理・分析、機械学習基礎)</li>
-                <li class="tech">C言語 (アルゴリズム設計)</li>
-                <li class="tech">HTML/CSS (Web開発基礎)</li>
-                <li class="tech">SQL/データベース</li>
-                <li class="tech">**データサイエンス** (統計解析、課題解決への応用)</li>
-            </ul>
-            
-            <h3>ビジネス・ヒューマンスキル</h3>
-            <ul class="skills-list">
-                <li>**チームマネジメント (実践経験)**</li>
-                <li>**指導力・育成力**</li>
-                <li>利害関係の調整</li>
-                <li>問題解決思考</li>
-                <li>論理的思考</li>
-            </ul>
-        </section>
+        </div>
+    </section>
 
-        <section id="portfolio">
-            <h2>プロジェクト・実績</h2>
+    <section id="portfolio" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
             <div class="portfolio-grid">
-                <div class="card">
-                    <h4>📊 チームデータ分析システム構築（応用情報工学科）</h4>
-                    <p>部活の試合データをPythonで分析し、チームの戦術意思決定を支援するデータ分析基盤を試作。</p>
+                <div class="project-card">
+                    <h4>📊 テニス戦術分析システム</h4>
+                    <p>Pythonを使用し、試合のスコアデータから勝敗パターンを分析。感覚に頼らない戦術決定を支援するツールを試作。</p>
                 </div>
-                <div class="card">
-                    <h4>💡 公平な評価システムに関する研究</h4>
-                    <p>部活動での経験に基づき、「透明性の高い評価制度」が組織のエンゲージメントに与える影響を考察したレポート。</p>
+                <div class="project-card">
+                    <h4>📝 組織エンゲージメント研究</h4>
+                    <p>「公平な評価制度が組織のモチベーションに与える影響」について、自身の実体験に基づき考察したレポート。</p>
                 </div>
-                <div class="card">
-                    <h4>💻 Webサイト/アプリケーション開発</h4>
-                    <p>HTML/CSSの知識を用いた個人Webサイトの設計・実装経験。ユーザビリティを考慮したUI/UXの基礎を習得。</p>
+                <div class="project-card">
+                    <h4>🌐 個人ポートフォリオサイト</h4>
+                    <p>現在のサイトです。モダンなUI/UXデザインを意識し、HTML/CSSのみでレスポンシブに構築しました。</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section id="contact">
-            <h2>連絡先</h2>
-            <p>技術と組織運営の両面で貴社に貢献できると確信しております。お気軽にご連絡ください。</p>
-            <p>メールアドレス: <a href="mailto:kento.yasuda.sample@example.com">kento.yasuda.sample@example.com</a></p>
-        </section>
-
-    </div>
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p>技術と組織運営の両面で、貴社の成長に貢献します。</p>
+            <a href="mailto:kento.yasuda.sample@example.com" class="contact-btn">メールを送る</a>
+        </div>
+    </section>
 
     <footer>
-        <p>&copy; 2025 Kento Yasuda Portfolio. 日本大学 理工学部 応用情報工学科.</p>
+        <div class="container">
+            <p>&copy; 2025 Kento Yasuda Portfolio. Nihon University.</p>
+        </div>
     </footer>
 
 </body>
